@@ -611,11 +611,14 @@ class TCSClient:
         username, password = self.get_mqtt_credentials()
         pwd = password if isinstance(password, str) else json.dumps(password)
 
-        client = mqtt.Client(
-            client_id=str(uuid.uuid4()),
-            protocol=mqtt.MQTTv5,
-            transport="websockets",
-        )
+        mqtt_kwargs = {
+            "client_id": str(uuid.uuid4()),
+            "protocol": mqtt.MQTTv5,
+            "transport": "websockets",
+        }
+        if hasattr(mqtt, "CallbackAPIVersion"):
+            mqtt_kwargs["callback_api_version"] = mqtt.CallbackAPIVersion.VERSION2
+        client = mqtt.Client(**mqtt_kwargs)
         client.username_pw_set(username, pwd)
         client.tls_set()
         client.ws_set_options(path=MQTT_PATH)
