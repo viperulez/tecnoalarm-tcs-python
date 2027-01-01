@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tecnoalarm-tcs"
+version = "1.0.0"
+description = "Python client for the Tecnoalarm TCS Cloud (REST + MQTT)"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "viperulez" },
+]
+keywords = ["tecnoalarm", "tcs", "alarm", "home-automation", "iot"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Home Automation",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = [
+    "requests>=2.28",
+]
+
+[project.optional-dependencies]
+mqtt = ["paho-mqtt>=1.6"]
+dev = [
+    "pytest>=7.0",
+    "paho-mqtt>=1.6",
+]
+
+[project.scripts]
+tecnoalarm-tcs = "tecnoalarm_tcs.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/viperulez/tecnoalarm-tcs-python"
+Issues = "https://github.com/viperulez/tecnoalarm-tcs-python/issues"
+
+[tool.setuptools.packages.find]
+include = ["tecnoalarm_tcs*"]
